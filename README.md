@@ -134,7 +134,8 @@ tudok-operator/
 │   ├── pilot_design.md
 │   ├── prompt_set_template.csv
 │   ├── scoring_template.csv
-│   ├── irr_protocol.md\n│   ├── irr_report_template.csv
+│   ├── irr_protocol.md
+│   ├── irr_report_template.csv
 │   ├── pilot_results_v0_1_summary.md
 │   └── pilot_results_v0_1_initial_20prompts.csv
 └── figures/
