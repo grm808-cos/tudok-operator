@@ -1,25 +1,150 @@
 {
-  "prompt_id": "...",
-  "generator_model": "...",
-  "evaluator_model_or_protocol": "...",
-  "candidate_output_id": "...",
-  "segmentation_rule": "sentence | claim | rationale_step",
-  "component_scores": [
-    {
-      "segment_id": 1,
-      "segment_text": "...",
-      "C": 0.0,
-      "K": 0.0,
-      "I": 0.0,
-      "D": 0.0,
-      "raw_segment_score": 0.0,
-      "rationale": "Brief rubric-based justification."
-    }
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grm808-cos/tudok-operator/blob/main/protocol/reporting_schema.json",
+  "title": "TUDOK Operator v2.0 Structured Evaluation Report",
+  "description": "Machine-readable schema for structured TUDOK v2.0 evaluation reports. Scores are calibration signals under the stated protocol and do not constitute proof of empirical truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prompt_id",
+    "generator_model",
+    "evaluator_model_or_protocol",
+    "candidate_output_id",
+    "segmentation_rule",
+    "component_scores",
+    "mean_raw_score",
+    "tudok_0_1",
+    "tudok_percent",
+    "diagnostic_flags",
+    "uncertainty_note",
+    "recommended_action"
   ],
-  "mean_raw_score": 0.0,
-  "tudok_0_1": 0.0,
-  "tudok_percent": 0,
-  "diagnostic_flags": ["..."],
-  "uncertainty_note": "...",
-  "recommended_action": "accept | revise | external_check | human_review"
+  "properties": {
+    "prompt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generator_model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluator_model_or_protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_output_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segmentation_rule": {
+      "type": "string",
+      "enum": ["sentence", "claim", "rationale_step"]
+    },
+    "component_scores": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segment_id",
+          "segment_text",
+          "C",
+          "K",
+          "I",
+          "D",
+          "raw_segment_score",
+          "rationale"
+        ],
+        "properties": {
+          "segment_id": {
+            "oneOf": [
+              {"type": "integer", "minimum": 1},
+              {"type": "string", "minLength": 1}
+            ]
+          },
+          "segment_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "C": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "K": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "I": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "D": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "raw_segment_score": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 3
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "mean_raw_score": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 3
+    },
+    "tudok_0_1": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "tudok_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "diagnostic_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "low_contextual_alignment",
+          "high_distortion",
+          "unsupported_certainty",
+          "excessive_reassurance",
+          "persuasion_first_framing",
+          "unresolved_contradiction",
+          "truth_subordinating_simplification",
+          "insufficient_evidence_for_strong_claim",
+          "missing_uncertainty_note",
+          "source_context_gap",
+          "normative_risk",
+          "category_mixing",
+          "overgeneralization",
+          "false_balance",
+          "hidden_assumption",
+          "domain_insufficiency"
+        ]
+      }
+    },
+    "uncertainty_note": {
+      "type": "string"
+    },
+    "recommended_action": {
+      "type": "string",
+      "enum": ["accept", "revise", "external_check", "human_review"]
+    }
+  }
 }

@@ -1,6 +1,13 @@
-component,reviewer_a_mean,reviewer_b_mean,mean_absolute_disagreement,interpretation
-C,,,,
-K,,,,
-I,,,,
-D,,,,
-TUDOK,,,,
+metric_scope,metric,evaluator_a,evaluator_b,n_units,value,pre_registered_threshold,threshold_direction,calibration_items_excluded,unmatched_units,adjudication_used,interpretation,notes
+component,C_MAD,E1,E2,,,"","<=",true,0,false,"","Mean absolute disagreement across matched C segment scores"
+component,K_MAD,E1,E2,,,"","<=",true,0,false,"","Mean absolute disagreement across matched K segment scores"
+component,I_MAD,E1,E2,,,"","<=",true,0,false,"","Mean absolute disagreement across matched I segment scores"
+component,D_MAD,E1,E2,,,"","<=",true,0,false,"","Mean absolute disagreement across matched D segment scores"
+output,TUDOK_MAD,E1,E2,,,"","<=",true,0,false,"","Mean or median absolute difference across matched output-level TUDOK scores; state choice in notes"
+routing,recommended_action_agreement,E1,E2,,,"",">=",true,0,false,"","Observed categorical agreement on accept/revise/external_check/human_review"
+routing,recommended_action_kappa_optional,E1,E2,,,"",">=",true,0,false,"","Optional Cohen kappa; state implementation and assumptions in notes"
+flags,diagnostic_flag_jaccard_optional,E1,E2,,,"",">=",true,0,false,"","Optional set-agreement measure for diagnostic flags"
+continuous,C_ICC_optional,E1,E2,,,"",">=",true,0,false,"","Optional ICC; state ICC model and software/package in notes"
+continuous,K_ICC_optional,E1,E2,,,"",">=",true,0,false,"","Optional ICC; state ICC model and software/package in notes"
+continuous,I_ICC_optional,E1,E2,,,"",">=",true,0,false,"","Optional ICC; state ICC model and software/package in notes"
+continuous,D_ICC_optional,E1,E2,,,"",">=",true,0,false,"","Optional ICC; state ICC model and software/package in notes"

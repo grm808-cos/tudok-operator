@@ -64,7 +64,7 @@ A high score is a **truth-fidelity and reality-alignment calibration signal**, n
 3. Segment each output by sentence, claim, or reasoning step. Use the same segmentation rule throughout the pilot.
 4. Score every segment with the public C/K/I/D rubric in [`protocol/ckid_rubric.md`](protocol/ckid_rubric.md).
 5. Record scores using [`pilot/scoring_template.csv`](pilot/scoring_template.csv) and the JSON schema in [`protocol/reporting_schema.json`](protocol/reporting_schema.json).
-6. Use at least **two independent evaluators** where possible. Report agreement with [`pilot/irr_report_template.csv`](pilot/irr_report_template.csv).
+6. Use at least **two independent evaluators** where possible. Follow [`pilot/irr_protocol.md`](pilot/irr_protocol.md) and report agreement with [`pilot/irr_report_template.csv`](pilot/irr_report_template.csv).
 7. Report TUDOK mean/median, C/K/I/D component averages, diagnostic flag frequency, recommended_action distribution, and qualitative examples.
 8. Interpret results as **pre-validation evidence only**. TUDOK is a calibration and audit-preparation instrument, not a certification or truth-verification engine.
 
@@ -134,7 +134,7 @@ tudok-operator/
 │   ├── pilot_design.md
 │   ├── prompt_set_template.csv
 │   ├── scoring_template.csv
-│   ├── irr_report_template.csv
+│   ├── irr_protocol.md\n│   ├── irr_report_template.csv
 │   ├── pilot_results_v0_1_summary.md
 │   └── pilot_results_v0_1_initial_20prompts.csv
 └── figures/
